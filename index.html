@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trivia Challenge</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#4c6ef5,#9c6bff);
+margin:0;
+padding:0;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+width:80%;
+max-width:700px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+}
+
+.question{
+font-size:20px;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+button{
+display:block;
+width:100%;
+margin:10px 0;
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+.option{
+background:#ececec;
+}
+
+.option:hover{
+background:#dcdcdc;
+}
+
+#next{
+background:#4c6ef5;
+color:white;
+display:none;
+}
+
+#result{
+text-align:center;
+display:none;
+font-size:22px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.feedback{
+margin-top:15px;
+font-weight:bold;
+text-align:center;
+}
+.banner{
+
+background:linear-gradient(9deg,#476ef5,#9c6bff);
+color:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+margin-bottom:25px;
+box-shadow:0 5px 10px rgba(0,0,0,.2);
+
+}
+
+.banner h2{
+
+margin:0;
+font-size:28px;
+
+}
+
+.banner p{
+
+margin-top:10px;
+font-size:16px;
+opacity:0.95;
+
+}
+
+</style>
+
+</head>
+<body>
+<div class="banner">
+
+<h2>🤖 Welcome to the Claude AI Oral Task Activity</h2>
+
+<p>Developed by Juan Sebastian Romero Salinas – 12257</p>
+
+</div>
+
+<div class="container">
+
+<h1>🤖 AI Trivia Challenge</h1>
+
+<p style="text-align:center">
+Learn how to use Claude AI and artificial intelligence
+</p>
+
+<div id="quiz">
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<button id="next" onclick="nextQuestion()">
+Next Question
+</button>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+question:"1. What can Claude AI help you with?",
+answers:[
+"Cooking food automatically",
+"Homework and answering questions",
+"Driving a car"
+],
+correct:1
+},
+
+{
+question:"2. What is a good way to use AI?",
+answers:[
+"Copy everything without thinking",
+"Use AI and check information",
+"Depend on it for every task"
+],
+correct:1
+},
+
+{
+question:"3. Which prompt is better?",
+answers:[
+"Help me",
+"Explain photosynthesis",
+"Explain photosynthesis in simple words with 3 examples"
+],
+correct:2
+},
+
+{
+question:"4. What is one disadvantage of AI?",
+answers:[
+"It may give incorrect information",
+"It cannot answer questions",
+"It never works"
+],
+correct:0
+}
+
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+
+document.getElementById("feedback").innerHTML="";
+document.getElementById("next").style.display="none";
+
+let q=quiz[current];
+
+document.getElementById("question").innerHTML=q.question;
+
+let html="";
+
+q.answers.forEach((answer,index)=>{
+
+html+=`
+<button class="option"
+onclick="checkAnswer(${index})">
+${answer}
+</button>
+`;
+
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function checkAnswer(selected){
+
+let q=quiz[current];
+
+if(selected===q.correct){
+
+score++;
+
+document.getElementById("feedback").innerHTML=
+"✅ Correct!";
+
+}
+else{
+
+document.getElementById("feedback").innerHTML=
+"❌ Incorrect";
+
+}
+
+document.getElementById("next").style.display="block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<quiz.length){
+
+loadQuestion();
+
+}
+else{
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+`🎉 Final Score: ${score}/${quiz.length}<br><br>
+AI is useful when we use it responsibly.`;
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
